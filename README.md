@@ -29,6 +29,8 @@ Videos rendered from code by GitHub Actions (see [REPRODUCE.md](REPRODUCE.md) to
 | `print/ai-workbench-brochure/` | Two-page A4 brochure for the Build Your Own Harness workshop, with the Swecha logo: `brochure.html` printed to `brochure.pdf` by `node build.cjs` (Chromium). No registration box. A first-year edition (`brochure-first-year.html`, `node build.cjs brochure-first-year`) uses beginner language and study-skills framing. |
 | `print/gitlab-19-6-story/` | Instagram story (1080×1920) celebrating the CITATION.cff contribution credited in the GitLab 19.6 release notes, in GitLab's colours with the GitLab logo from docs.gitlab.com. `node build.cjs` renders the PNG. |
 | `scripts/` | `setup.sh` (one-time install) and `render.sh <project>` (build and render any video). |
+| `tools/` | Research, data-collection, voice-tuning and QA scripts used while making the videos (not needed to render). |
+| `docs/` | [`TOOLS.md`](docs/TOOLS.md): the whole toolchain and an index of every script; `reports/`: the Kokoro Indian English and Telugu TTS reports. |
 | `hyperframes/lib/` | Shared Shorts machinery: Kokoro voiceover, caption timing, music bed (`music.py`), ducking and loudness. |
 | `remotion/src/TitleCard.tsx` | 5s animated title card. Text and colors are Zod-typed props. |
 | `scripts/release-variables.mjs` | Turns a GitHub release (tag, name, bullet points) into release-card variables. |
