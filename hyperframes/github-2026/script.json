@@ -1,0 +1,53 @@
+{
+  "slug": "github-sep-dec-2026",
+  "beat": 0.714,
+  "hook": { "kicker": "GitHub · Sep → Dec 2026", "title": "What I shipped on GitHub", "stats": [["30", "new repos"], ["515", "commits"], ["14", "live sites"]] },
+  "months": { "title": "A new repo every 2.6 days", "bars": [["Sep", 9], ["Oct", 11], ["Nov", 9], ["Dec", 1]] },
+  "items": [
+    { "date": "21 Sep", "title": "Research Deadlines Tracker", "line": "AI, NLP and speech conference countdowns", "still": "research-submissions-tracker.jpg", "commits": 5 },
+    { "date": "25 Sep", "title": "AI Discourse", "line": "Viral AI posts on X, ranked and headlined", "card": ["249", "commits in one repo", "Tracks AI voices on X", "Firecrawl · Next.js · auto-refresh"], "commits": 249 },
+    { "date": "16 Oct", "title": "Awesome Watch Collection", "line": "An open encyclopaedia, beginner to pro", "still": "awesome-watch-collection.jpg", "commits": 13 },
+    { "date": "17 Oct", "title": "Swecha History", "line": "Telugu free software, since 2005", "still": "swecha-history.jpg", "commits": 4 },
+    { "date": "22 Oct", "title": "PHP2Shell brief", "line": "Two critical PHP RCE flaws, explained", "still": "php2shell-brief.jpg", "commits": 13 },
+    { "date": "11 Nov", "title": "Interactive Classroom", "line": "Science and maths simulations, classes 6–10", "still": "interactive-classroom.jpg", "commits": 6 },
+    { "date": "18 Nov", "title": "Masala Lab Atlas", "line": "The science of Indian cooking", "still": "scicook.jpg", "commits": 5 },
+    { "date": "20 Nov", "title": "Early Indians atlas", "line": "65,000 years of migration", "still": "history.jpg", "commits": 6 },
+    { "date": "20 Nov", "title": "Telangana People's Struggle", "line": "A 414-page book, as an archive", "still": "peoplesstruggles.jpg", "commits": 7 },
+    { "date": "22 Nov", "title": "Fieldday India", "line": "Day trips, plus an Android pilot app", "still": "adilabad-daytrip.jpg", "commits": 11 },
+    { "date": "24 Nov", "title": "Plate & Power", "line": "Food, nutrition and power", "still": "foodpolitcs.jpg", "commits": 1 },
+    { "date": "26 Nov", "title": "Roots of Capitalism", "line": "Slavery and the sugar trade, mapped", "still": "sugar-trade.jpg", "commits": 5 }
+  ],
+  "also": [
+    [
+      ["ai-monitor", "AI API spend tracker"],
+      ["cloud-monitor", "Costs across 7 clouds"],
+      ["omarchy-float-classic", "Floating windows for Omarchy"],
+      ["jev-mcp", "MCP server for typed AI judgments"],
+      ["awesome-system1-decision-models", "Curated list · 37 commits"],
+      ["telugu-provers-addon", "A Telugu proverb on every new tab"],
+      ["subdomain-finder", "Dependency-free subdomain finder"],
+      ["awesome-loop-engineering", "Loops that drive AI agents"],
+      ["awesome-asr-benchmark", "Indic speech recognition benchmarks"]
+    ],
+    [
+      ["awesome-world-models", "World models: video, 3D, robots"],
+      ["codecloud", "Self-hosted DevOps labs"],
+      ["doctools", "Self-hosted PDF toolbox"],
+      ["octave-dl-toolbox", "Deep learning for GNU Octave"],
+      ["openbi", "An open-source Power BI workflow"],
+      ["hetzner-cloud-console", "Android app for Hetzner Cloud"],
+      ["recall-open", "A searchable library of saved Reels"],
+      ["akshara-adventure", "Offline Telugu lessons on Android"],
+      ["codegraphics", "This video, rendered from code"]
+    ]
+  ],
+  "upstream": {
+    "kicker": "Upstream · GitLab merge requests",
+    "mrs": [
+      { "ref": "!254371", "state": "Merged", "title": "CITATION.cff detection", "line": "Shipped in GitLab 19.6" },
+      { "ref": "!273323", "state": "In review", "title": "APA & BibTeX citations", "line": "Renders a citation from CITATION.cff" }
+    ]
+  },
+  "wall": [["30", "new repos"], ["515", "commits"], ["14", "live sites"], ["5", "awesome lists"], ["3", "Android apps"], ["1", "feature in GitLab"]],
+  "end": { "kicker": "2027", "title": "More repos. More upstream.", "ask": "Which one should I build next? 👇" }
+}
