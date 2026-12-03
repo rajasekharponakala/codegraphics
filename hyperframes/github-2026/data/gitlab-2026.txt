@@ -1,0 +1,16 @@
+== merge requests
+2026-11-21 opened gitlab-org/gitlab!273323 | Add CITATION.cff citation string rendering (APA and BibTeX)
+2026-10-21 closed open_projects/gitlab!1 | Add CITATION.cff detection and repository overview support
+2026-09-09 merged gitlab-org/gitlab!254371 | Add CITATION.cff detection and repository overview support
+== events (created)
+2026-11-26 Project 89489455 IndiaCiv
+2026-11-25 Project 89442675 DPDP Interactive Sessions
+2026-11-25 Project 89431489 cyberwinters
+2026-11-21 MergeRequest 273323 Add CITATION.cff citation string rendering (APA and BibTeX)
+2026-11-21 Project 89271381 citation-test-1795258129
+2026-10-21 Project 87924266 quota-probe-3302381
+2026-10-21 MergeRequest 1 Add CITATION.cff detection and repository overview support
+2026-10-21 Project 87922579 GitLab
+2026-10-21 Project 87922412 runner-probe
+2026-09-09 MergeRequest 254371 Add CITATION.cff detection and repository overview support
+2026-09-09 Project 86249322 GitLab
