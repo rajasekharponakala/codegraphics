@@ -29,6 +29,9 @@ scripts/render.sh campaign       # then any project below
 | `scripts/render.sh volunteer` | Corpus Volunteer Compute explainer (landscape 1920×1080, about 1:44, Indian English voice) for the project README | `hyperframes/explainer-volunteer-compute/script.json` | `hyperframes/explainer-volunteer-compute/renders/` |
 | `scripts/render.sh workbench` | AI Workbench Workshop pitch (88 s, US English voice): animated harness, MCP, skills, code-graph and research scenes | `hyperframes/explainer-ai-workbench/script.json` | `hyperframes/explainer-ai-workbench/renders/` |
 | `scripts/render.sh masala` | Masala Lab Atlas walkthrough (79 s, Indian English voice) and 44 s teaser opening with Krish Ashok's book (US English voice): screen recordings of the site's tools | `hyperframes/explainer-masala-lab/script.json`, `script-glimpse.json`; re-record clips with `record.cjs` | `hyperframes/explainer-masala-lab/renders/` |
+| `scripts/render.sh telugufindings --script script-bilingual.json` | 47 s bilingual test: English lines by Kokoro, Telugu lines by Piper (`lib/telugu_tts.py`) | `hyperframes/explainer-telugu-findings/script-bilingual.json` | `hyperframes/explainer-telugu-findings/renders/` |
+| `scripts/render.sh roundup` | 2026 roundup Reel (1:11, silent): one real frame from each project, cut on an 84 BPM pulse | `hyperframes/roundup-2026/script.json`; frames in `assets/` (regenerate with `stills.sh`) | `hyperframes/roundup-2026/renders/` |
+| `scripts/render.sh github` | GitHub projects Reel (1:21, silent): GitHub Wrapped stats, 30 repos created Sep–Dec 2026, live-site screenshots, upstream GitLab MRs | `hyperframes/github-2026/script.json`, `contributions.json`; data in `data/` (regenerate with `tools/github/`) | `hyperframes/github-2026/renders/` |
 | `scripts/render.sh papers` | "Papers, explained" Shorts, episodes 1–4 | `hyperframes/shorts-papers/script.json` | `hyperframes/shorts-papers/renders/` |
 | `scripts/render.sh papers --episode 2` | One episode | | |
 | `scripts/render.sh roots` | Roots of Capitalism Shorts, parts 1–6 | `hyperframes/shorts-roots-of-capitalism/script.json` | `hyperframes/shorts-roots-of-capitalism/renders/` |
@@ -40,17 +43,36 @@ Each narrated project's `build.mjs` turns `script.json` into one HyperFrames com
 video under `build/` (voiceover, captions, music, scenes); `render.sh` lints and renders each one.
 Rendering takes about 2–4 minutes per minute of video on a 4-core machine.
 
+Prints are rendered with Chromium (Playwright) from HTML:
+
+| Command | Output | Source to edit |
+|---|---|---|
+| `cd print/ai-workbench-brochure && node build.cjs` | `brochure.pdf` (2-page A4, Build Your Own Harness workshop, Swecha logo) and page PNGs | `brochure.html` |
+| `cd print/ai-workbench-brochure && node build.cjs brochure-first-year` | `brochure-first-year.pdf`: the same workshop for first-year undergraduates | `brochure-first-year.html` |
+| `cd print/gitlab-19-6-story && node build.cjs` | `gitlab-19-6-story.png` (1080×1920 Instagram story) | `story.html` |
+
 Notes:
 
 - **Voice.** Kokoro runs locally. The campaign uses `"accent": "indian"`: `hyperframes/lib/indian_tts.py`
   rewrites the pronunciation with Indian English features for the Indian voice `hf_alpha`. If a word
   sounds wrong, add a `{shown|spoken}` override in `script.json`, e.g. `{1998|nineteen ninety-eight}`.
+- **Telugu voice.** Telugu-script lines go to Piper (`hyperframes/lib/telugu_tts.py`, voices
+  `padmavathi` and `venkatesh`, CC-BY-4.0, trained on AI4Bharat IndicVoices-R; credit them). The
+  voice files download once from huggingface.co into `~/.cache/piper/te`. Write Telugu narration
+  natively in Telugu: a word-for-word translation of English sounds right but reads wrong.
+- **Silent Reels** (`roundup`, `github`) have no voice or music on purpose: add a track in
+  Instagram. Their first frame has no entrance animation so it works as the cover.
+- **Medical-camp photos** show patients: they are gitignored, and need the camp's consent check
+  before any video with them is posted.
 - **First run downloads** the Kokoro model (~330 MB) and the render browser. Remotion downloads its
   own Chrome on its first render.
 - **Campaign photos** are CC BY-SA / CC0 from Wikimedia Commons; credits are in
   `hyperframes/campaign-gsr864e/POST.md`, and the video must be shared under CC BY-SA.
 - **GitHub Actions** can render without a local setup: Actions → "Render campaign video",
   "Render paper Shorts" or "Render Shorts" → Run workflow; the MP4s are attached to the run.
+
+Helper scripts used while making these (site research, GitHub data, voice tuning, contact sheets)
+are in `tools/`; [docs/TOOLS.md](docs/TOOLS.md) lists every tool and script.
 
 To make a new series from a different document, copy one of the `script.json` files (same shape),
 replace the text, and run its `build.mjs`.
@@ -67,8 +89,14 @@ the bracketed parts.
 | [B2](#b2-research-paper--explainer-short) | One research paper (PDF) per episode | An explainer Short with redrawn diagrams | `shorts-papers/` |
 | [B3](#b3-campaign-web-page--campaign-video) | A campaign web page + its images | A one-minute campaign video | `campaign-gsr864e/` |
 | [B4](#b4-starter-repo-github-workflows-for-video) | An empty repository | HyperFrames + Remotion projects and render workflows | `release-card/`, `remotion/`, `.github/workflows/` |
-| [B5](#b5-campaign-video-with-a-telugu-voice-over) | The campaign page + images + a reviewed Telugu script | The campaign video in Telugu | Not built yet |
+| [B5](#b5-campaign-video-with-a-telugu-voice-over) | The campaign page + images + a reviewed Telugu script | The campaign video in Telugu | Not built yet; its Telugu voice now exists (`lib/telugu_tts.py`) |
 | [B6](#b6-data-brief--data-explainer-video) | A short statistical brief (PDF), e.g. the World Bank's India Poverty & Equity Brief | A one-minute data-explainer video | `explainer-india-poverty/` |
+| [B7](#b7-interactive-site--walkthrough-short) | An interactive website (and the book it is based on) | A walkthrough Short with real screen recordings | `explainer-masala-lab/`, `explainer-early-indians/`, `explainer-telugudanam/` |
+| [B8](#b8-site-or-book--content-explainer) | An interactive site or book companion | An explainer of its findings and evidence (not a tour) | `explainer-telugu-findings/`, `explainer-food-politics/` |
+| [B9](#b9-lecture-brief--landscape-lecture-explainer) | A lecture outline (e.g. pulmonology core physiology) | A landscape explainer to project in class | `explainer-pulmonology/` |
+| [B10](#b10-donation-campaign-with-sensitive-photos) | Event photos, a proposal or report, a logo | A donation appeal, plus a seasonal (Thanksgiving) version | `campaign-medical-camps/` |
+| [B11](#b11-year-in-review-silent-reel) | This repository, or a GitHub account | A silent, beat-cut year-in-review Reel | `roundup-2026/`, `github-2026/` |
+| [B12](#b12-print-brochure-and-instagram-story) | Workshop details, a logo, or a release note | A 2-page A4 brochure, or a 1080×1920 story image | `print/` |
 
 ### B1. Document → Shorts series
 
@@ -298,9 +326,11 @@ translation of the English narration, not yet checked against the site's reviewe
 Confirm in particular "feral" (అడవిపాలైన జంతువులు) and "competent authority" (సమర్థ అధికారి), and
 use the site's own terms where they differ.
 
-Kokoro has no Telugu voice, so allow one of the voice options in the prompt first: Hugging Face
-(`huggingface.co`, `cdn-lfs.huggingface.co`, `cas-bridge.xethub.hf.co`) for AI4Bharat Indic
-Parler-TTS, or an API key for Google Cloud TTS (te-IN) or Sarvam AI.
+Kokoro has no Telugu voice. This repo now has one: `hyperframes/lib/telugu_tts.py` (Piper
+`te_IN` voices, CC-BY-4.0), which `lib/shorts.mjs` uses for Telugu-script lines; it only needs
+huggingface.co once to download the voice. Option 0 in the prompt uses it. For the other options,
+allow Hugging Face (`huggingface.co`, `cdn-lfs.huggingface.co`, `cas-bridge.xethub.hf.co`) for
+AI4Bharat Indic Parler-TTS, or add an API key for Google Cloud TTS (te-IN) or Sarvam AI.
 
 ```text
 Make a one-minute vertical campaign video (1080×1920, ≤ 60 s) with a TELUGU voice-over and
@@ -347,6 +377,9 @@ ACCURACY
   collage of the animal photos.
 
 TELUGU VOICE (Kokoro has no Telugu voice; pick one of these)
+0. This repo's hyperframes/lib/telugu_tts.py: Piper te_IN "padmavathi" (female) or "venkatesh"
+   (male), CC-BY-4.0, trained on AI4Bharat IndicVoices-R; credit it in the description. Telugu
+   lines in script.json are routed to it automatically, and captions count aksharas.
 1. AI4Bharat Indic Parler-TTS (free, Apache-2.0, has Telugu speakers): needs huggingface.co,
    cdn-lfs.huggingface.co and cas-bridge.xethub.hf.co allowed in network settings. Use a female
    speaker, with a description like "speaks clearly and warmly in Telugu at a moderate pace,
@@ -494,6 +527,134 @@ Why some rules are there:
   not, so the prompt asks for a compliant map or no map.
 - **Licence.** The PDF does not state one; World Bank briefs are usually CC BY, but the agent must check.
 
+### B7. Interactive site → walkthrough Short
+
+For a site people should try themselves. Give the agent the site URL (or a local copy if the
+agent cannot reach it) and, if the site is based on a book, the book's title and cover.
+
+```text
+Make a walkthrough Short (1080×1920, 60–90 s) of [site URL], a [one-line description]. Show the
+site's real tools being used, so viewers want to open it. Use HyperFrames with script.json and a
+build.mjs, and record the site with a Playwright script, record.cjs.
+
+RECORDING
+- One clip per beat. Viewport 540×700 CSS px recorded at 2x with Chrome's CDP screencast
+  (Page.startScreencast), because Playwright's own video recorder is 1x and blurry.
+- Draw a visible cursor dot that moves to each control before clicking; ease the moves.
+- Scroll instantly between sections (smooth scrolling records as a blur), then pause.
+- A pre() hook per clip that sets the state first (open a tab, pick an example) so clips
+  start on something meaningful. Re-record a clip without re-recording all.
+- Frame the recording in the site's own look (its fonts and colours), not a generic phone frame.
+
+STORY
+- Hook from frame 0. If the site is based on a book, open on the book (title, author, cover) and
+  credit it. Then one tool per beat: what you do, what it shows. End with the URL and "try it".
+- Narration describes what the viewer sees at that moment; captions timed to the voice.
+- [Indian English voice: Kokoro hf_alpha with "accent": "indian" | US/UK English voice].
+
+CHECKS: lint, check, look at frames from every beat (cursor visible, text readable at phone
+size, nothing cut off). Post kit with the site URL and the book credit.
+```
+
+### B8. Site or book → content explainer
+
+When the video should explain what a site or book *finds*, not how to use the site.
+
+```text
+Make an explainer video of the content of [site URL / book], not a tour of the website. For each
+[module / chapter], pick the [two or three] most important findings and explain each as an
+animated diagram in the site's own visual style. Use HyperFrames, script.json and build.mjs.
+
+SOURCE
+- First save the full text of every module or chapter (a Playwright script that opens each one
+  and writes its text to chapters.json). Every claim in the video must come from that text; keep
+  a sources table in POST.md with the module and chapter of each claim.
+- Label the kind of evidence when the source mixes them (study, survey, official data, argument,
+  personal account), and keep the source's own caveats.
+- Do not show the site's UI, buttons or menus; redraw ideas as diagrams (maps, timelines,
+  comparisons, flows).
+
+VOICE: [Indian English (Kokoro hf_alpha, accent indian) | Telugu]
+- For Telugu narration, write the script natively in Telugu (Telugu word order and grammar), not
+  as a translation of English sentences, and have a native speaker review it. Use
+  hyperframes/lib/telugu_tts.py (Piper te_IN); a Telugu font from npm; captions sized by aksharas.
+- Mixed scripts are allowed: English lines go to Kokoro, Telugu lines to Piper.
+
+CHECKS: every finding on screen matches chapters.json; frames from every scene; post kit with
+sources.
+```
+
+### B9. Lecture brief → landscape lecture explainer
+
+```text
+Make a landscape (1920×1080) explainer to project in a [faculty / student] lecture on [topic],
+from the attached outline: [paste the outline, e.g. "1. Core respiratory physiology: ventilation,
+perfusion, diffusion, V/Q"]. Use HyperFrames, script.json and build.mjs.
+
+- One beat per concept: a big label, one or two sentences of narration, and a schematic diagram
+  drawn for the video (no copied textbook figures).
+- Any value the outline does not give (normal volumes, pressures, ratios) may be added only as a
+  standard teaching value, and every one must be listed in NOTES.md with "check against the
+  course text before use".
+- Equations on screen in proper notation (V̇/Q̇, Fick's law) and spoken in words.
+- Calm voice ([British English bm_george]), music very low (about -18 dB) for a lecture room,
+  large text readable from the back of the room.
+- Make it easy to extend: adding a beat to script.json adds a scene.
+```
+
+### B10. Donation campaign with sensitive photos
+
+```text
+Make a [55 s] vertical donation appeal for [organisation]'s [free medical camps], from the
+attached photos, [proposal/report PDF] and logo. Then make a second version for [Thanksgiving
+month], when people and companies give: an appeal to donate, not a thank-you note.
+
+- Photos show patients: keep them out of git (.gitignore the photo folder), and say in POST.md
+  that consent must be checked before posting.
+- Use only figures from the report; if I ask to drop a figure, drop it from every scene and the
+  description.
+- Put the logo where a campaign needs it (opening and end card), on a background it reads on.
+- Seasonal version: more photo motion styles (polaroid drop, mosaic, split, slow pan, wipe), a
+  warmer, more appealing music style, a clear ask (who to give to, how, the donation URL) on the
+  end card, and wording for both individuals and companies (CSR).
+- Indian English voice; music loud enough to carry the mood but ducked under the voice.
+```
+
+### B11. Year-in-review silent Reel
+
+```text
+Make a silent Instagram Reel (1080×1920, about 70 s, no voice, no music: I add a track in
+Instagram) reviewing [everything made in this repo in 2026 | my GitHub activity in 2026].
+
+- Cut every scene on a steady pulse (84 BPM, 0.714 s per beat) so a track lines up.
+- First frame is the cover: title and kicker already in place, no entrance animation.
+- Repo roundup: one real frame per project, made by rebuilding each project and snapshotting it
+  (stills.sh), not mockups. Brochures as page images, sensitive projects as text cards.
+- GitHub review: list repos by first-commit date (anonymous blobless clones if the API is
+  blocked), screenshot live GitHub Pages sites at phone size, take contribution stats from
+  git-wrapped.com's JSON API (its slides animate from 0, so do not screenshot them), and list
+  upstream merge requests from the GitLab public API. Count bot commits separately and say so.
+  Ask me for links to issues or PRs on other people's repos if they cannot be searched.
+- Safe zones: nothing important in the top or bottom 250 px. Check every scene with a contact
+  sheet (tools/qa/contact-sheet.sh) for overflow before rendering.
+- Post kit: caption and hashtags in POST.md.
+```
+
+The data steps are scripted in `tools/github/` (see its README).
+
+### B12. Print: brochure and Instagram story
+
+```text
+Make a [two-page A4 brochure] for [workshop name], with the [Swecha] logo, as HTML printed to PDF
+with Playwright/Chromium (build.cjs, also writing a PNG of each page for checking). Use @page A4,
+printBackground, fonts copied from npm into the folder. Sections: what it is, who it is for, what
+you build, schedule and agenda [assuming installs are done before], requirements, contact.
+No registration box. Then make an edition for [first-year undergraduates] in simpler language.
+```
+
+For a story image (like `print/gitlab-19-6-story`), ask for a 1080×1920 HTML page screenshotted to
+PNG, with the top and bottom 250 px left clear for Instagram's own UI, and only official logos.
+
 ## Tips
 
 - One part first: ask the agent to build and render one Short (Part 1, Episode 1), review it, then do the rest.
@@ -501,3 +662,7 @@ Why some rules are there:
 - Ask for a voice sample before the full render, and name any mispronounced word.
 - Rendering takes about 1.5× the video length per part on a 4-core machine.
 - Listen before posting: the music is generated, and levels were checked by measurement.
+- Before a full render, look at a contact sheet (`tools/qa/contact-sheet.sh`): most fixes are overflow
+  or text that is still animating at the moment you snapshot.
+- Say what the video is *for* (explain findings, not tour a site; appeal, not thank-you): it changes
+  every scene.
