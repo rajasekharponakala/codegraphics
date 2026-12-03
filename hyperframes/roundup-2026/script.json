@@ -1,0 +1,27 @@
+{
+  "slug": "vibe-coded-2026",
+  "beat": 0.714,
+  "hook": { "kicker": "2026 · Year in review", "title": "Everything I vibe-coded", "stats": [["26", "videos"], ["5", "weeks"], ["1", "repo"]] },
+  "how": { "prompt": "> turn this PDF into a 60-second Short, with an Indian English voice and timed captions", "line": "No editing timeline. Prompts, code, renders." },
+  "items": [
+    { "date": "30 Oct", "title": "Roots of Capitalism", "line": "6 Shorts · maps · glass & brutal styles", "still": "roots.jpg" },
+    { "date": "1 Nov", "title": "Papers, explained", "line": "4 episodes · Attention to GPT-2", "still": "papers.jpg" },
+    { "date": "2 Nov", "title": "Animal welfare campaign", "line": "G.S.R. 864(E) · Indian English voice", "still": "gsr.jpg" },
+    { "date": "3 Nov", "title": "India poverty", "line": "World Bank brief, as a data story", "still": "poverty.jpg" },
+    { "date": "4 Nov", "title": "Weight-space programming", "line": "MIT CSAIL post · 59 s and 2 min", "still": "weights.jpg" },
+    { "date": "5 Nov", "title": "qgpu", "line": "A GPU compiled into an LLM's weights", "still": "qgpu.jpg" },
+    { "date": "18 Nov", "title": "Masala Lab Atlas", "line": "Screen-recorded site · 2 cuts", "still": "masala.jpg" },
+    { "date": "19 Nov", "title": "AI Workbench workshop", "line": "Pitch Short · OpenCode, MCP, skills", "still": "workbench.jpg" },
+    { "date": "20 Nov", "title": "Swecha medical camps", "line": "Donation appeal + Thanksgiving drive", "card": "swecha" },
+    { "date": "20 Nov", "title": "Workshop brochures", "line": "2 editions · A4, print-ready", "pair": ["brochure-1.jpg", "brochure-fy-1.jpg"] },
+    { "date": "21 Nov", "title": "Volunteer Compute", "line": "README explainer · landscape", "still": "volunteer.jpg", "wide": true },
+    { "date": "21 Nov", "title": "GitLab 19.6 story", "line": "My CITATION.cff contribution", "still": "gitlab.jpg" },
+    { "date": "24 Nov", "title": "Early Indians atlas", "line": "65,000 years on one map", "still": "earlyindians.jpg" },
+    { "date": "25 Nov", "title": "Telugudanam", "line": "Museum tour + 15 findings", "still": "findings.jpg" },
+    { "date": "25 Nov", "title": "Pulmonology lecture", "line": "V̇/Q̇, diffusion, Fick's law", "still": "pulmonology.jpg", "wide": true },
+    { "date": "26 Nov", "title": "Plate & Power", "line": "Food, nutrition and power", "still": "food.jpg" }
+  ],
+  "tools": ["HyperFrames", "GSAP", "Kokoro TTS", "Indian English accent rules", "Piper Telugu voice", "Original music generator", "Playwright screen recordings", "ffmpeg"],
+  "wall": [["26", "videos"], ["16", "projects"], ["2", "brochures"], ["2", "voices tuned"], ["48", "commits"], ["0", "editing timelines"]],
+  "end": { "kicker": "2027", "title": "More Telugu. More open source.", "ask": "What should I make next? 👇" }
+}
