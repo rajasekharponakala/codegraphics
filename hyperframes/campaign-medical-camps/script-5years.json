@@ -25,12 +25,12 @@
     {
       "style": "mosaic",
       "photos": [
-        "p05.jpg",
-        "p07.jpg",
-        "p11.jpg",
-        "p06.jpg",
-        "p01.jpg",
-        "p18.jpg"
+        "d037.jpg",
+        "d039.jpg",
+        "d076.jpg",
+        "d044.jpg",
+        "d066.jpg",
+        "d061.jpg"
       ]
     }
   ],
@@ -48,12 +48,12 @@
       "shots": [
         {
           "style": "panL",
-          "photo": "p18.jpg",
+          "photo": "d037.jpg",
           "x": "50%"
         },
         {
           "style": "push",
-          "photo": "p03.jpg",
+          "photo": "d065.jpg",
           "x": "50%"
         }
       ]
@@ -71,13 +71,18 @@
       "shots": [
         {
           "style": "wipe",
-          "photo": "p01.jpg",
-          "x": "35%"
+          "photo": "d066.jpg",
+          "x": "50%"
         },
         {
           "style": "pull",
-          "photo": "p02.jpg",
+          "photo": "d058.jpg",
           "x": "50%"
+        },
+        {
+          "style": "push",
+          "photo": "p01.jpg",
+          "x": "35%"
         }
       ]
     },
@@ -96,18 +101,23 @@
           "style": "polaroids",
           "photos": [
             [
-              "p06.jpg",
+              "d044.jpg",
               "Volunteers"
             ],
             [
-              "p07.jpg",
+              "d039.jpg",
               "Doctors"
             ],
             [
-              "p16.jpg",
+              "d052.jpg",
               "Students"
             ]
           ]
+        },
+        {
+          "style": "push",
+          "photo": "d080.jpg",
+          "x": "50%"
         }
       ]
     },
@@ -118,22 +128,22 @@
       "say": "Each camp day starts at five a m: around six hundred patients, and twelve to sixteen doctors.",
       "shots": [
         {
+          "style": "push",
+          "photo": "d048.jpg",
+          "x": "35%"
+        },
+        {
           "style": "split",
           "photos": [
             [
-              "p04.jpg",
+              "d059.jpg",
               "50%"
             ],
             [
-              "p05.jpg",
+              "d064.jpg",
               "50%"
             ]
           ]
-        },
-        {
-          "style": "push",
-          "photo": "p12.jpg",
-          "x": "50%"
         }
       ]
     },
@@ -149,13 +159,13 @@
       "say": "A quarterly eye camp: {5,400|fifty-four hundred} check-ups, {810|eight hundred and ten} spectacles and {34|thirty-four} cataract surgeries.",
       "shots": [
         {
-          "style": "panR",
-          "photo": "p13.jpg",
-          "x": "50%"
+          "style": "push",
+          "photo": "d061.jpg",
+          "x": "40%"
         },
         {
-          "style": "push",
-          "photo": "p08.jpg",
+          "style": "panR",
+          "photo": "p13.jpg",
           "x": "50%"
         }
       ]
@@ -168,21 +178,26 @@
       "shots": [
         {
           "style": "push",
-          "photo": "p07.jpg",
-          "x": "45%"
+          "photo": "d036.jpg",
+          "x": "60%"
         },
         {
           "style": "split",
           "photos": [
             [
-              "p09.jpg",
+              "d055.jpg",
               "50%"
             ],
             [
-              "p14.jpg",
+              "d085.jpg",
               "50%"
             ]
           ]
+        },
+        {
+          "style": "pull",
+          "photo": "d070.jpg",
+          "x": "60%"
         }
       ]
     },
@@ -195,18 +210,18 @@
         {
           "style": "mosaic",
           "photos": [
-            "p06.jpg",
-            "p16.jpg",
-            "p11.jpg",
-            "p04.jpg",
-            "p03.jpg",
-            "p17.jpg"
+            "d002.jpg",
+            "d005.jpg",
+            "d045.jpg",
+            "d068.jpg",
+            "d082.jpg",
+            "d063.jpg"
           ]
         },
         {
-          "style": "pull",
-          "photo": "p11.jpg",
-          "x": "50%"
+          "style": "push",
+          "photo": "d076.jpg",
+          "x": "60%"
         }
       ]
     },
@@ -217,13 +232,25 @@
       "say": "Donors and companies, fund the next five years: medicines, food for every patient, and specialist care beyond the camp.",
       "shots": [
         {
-          "style": "wipe",
-          "photo": "p15.jpg",
-          "x": "50%"
+          "style": "polaroids",
+          "photos": [
+            [
+              "d014.jpg",
+              "Medicines"
+            ],
+            [
+              "d028.jpg",
+              "Nutrition"
+            ],
+            [
+              "d015.jpg",
+              "Supplies"
+            ]
+          ]
         },
         {
           "style": "panL",
-          "photo": "p05.jpg",
+          "photo": "d083.jpg",
           "x": "50%"
         }
       ]
@@ -232,10 +259,10 @@
   "outro": "Be part of the next five years. Volunteer, join as a doctor, or donate.",
   "end": {
     "photos": [
-      "p07.jpg",
-      "p06.jpg",
-      "p18.jpg",
-      "p11.jpg"
+      "d039.jpg",
+      "d044.jpg",
+      "d037.jpg",
+      "d076.jpg"
     ],
     "kicker": "5 years · join us",
     "title": "The next five years",
@@ -254,5 +281,6 @@
       ]
     ],
     "small": "Every first Sunday of the month · Swecha Office, Gachibowli, Hyderabad"
-  }
+  },
+  "captions": false
 }

@@ -129,3 +129,13 @@ html[data-theme="milestone"] .card-big .count { color: #b07a00; }
 .join.j2 { border-top-color: #b4532a; background: #f7e4da; }
 .join b { display: block; font: 800 46px/1.05 var(--display); color: var(--ink); }
 .join span { display: block; margin-top: 10px; font: 600 27px/1.25 var(--sans); color: var(--muted); }
+/* Without captions the card and the join strip sit lower, closer to the thumb zone. */
+html[data-nocap] .card { top: 1180px; }
+html[data-nocap] #cta { top: 1600px; }
+html[data-nocap] .shot, html[data-nocap] .shot .fill { height: 1380px; }
+html[data-nocap] #fade { top: 900px; }
+html[data-nocap] .polaroid { width: 400px; }
+html[data-nocap] .polaroid .pimg { height: 400px; }
+html[data-nocap] .polaroid.p0 { left: 10px; top: 300px; }
+html[data-nocap] .polaroid.p1 { left: 340px; top: 520px; }
+html[data-nocap] .polaroid.p2 { left: 670px; top: 330px; }

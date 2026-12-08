@@ -136,7 +136,13 @@ Theme: the camp turns five in February 2027 (Feb 2022 → Feb 2027). Green and g
 medallion on screen throughout, counting-up numbers, and an end card with three ways to join.
 
 Source: *Free Medical Camp — Swecha* (6-page PDF, printed 7 December 2026). These figures replace
-the proposal's earlier "54 camps" numbers. Same photos and the same consent check as above.
+the proposal's earlier "54 camps" numbers. No captions (`"captions": false`): the cards carry the
+numbers, and the photo area is taller.
+
+Photos: mostly from the team's Google Drive folder of camp photos (86 files, `SRI*.JPG`; the
+non-camp ones, a river, a coracle, a statue, were left out), downscaled to 1800 px and saved as
+`assets/photos/dNNN.jpg`, where NNN is the file's position in the folder sorted by name; plus a few
+of the earlier `pNN.jpg` photos. Like those, they are gitignored. Same consent check as above.
 
 ## Every number in the video
 
