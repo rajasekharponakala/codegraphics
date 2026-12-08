@@ -1,5 +1,6 @@
 // Builds the Swecha medical-camps donation Short from script.json (or the
-// Thanksgiving version, script-thanks.json) into build/<slug>/: Indian English
+// Thanksgiving version, script-thanks.json, or the five-year milestone recruitment
+// video, script-5years.json) into build/<slug>/: Indian English
 // voiceover, word captions, the camp's own photos animated shot by shot, and
 // stat cards from Swecha's programme proposal. Render with `hyperframes render`.
 //
@@ -7,6 +8,10 @@
 //   push, pull     slow zoom in / out          panL, panR   slow sideways pan
 //   wipe           circle reveal, then push    split        two photos slide in, top and bottom
 //   polaroids      2-3 tilted prints drop in   mosaic       a 2x3 grid of tiles pops in
+//
+// Optional (milestone version): "badge" {num, text, sub} pins a medallion top right;
+// a beat's "count" [to, decimals, suffix] counts up the "{n}" in its "big";
+// "end.join" [[role, line], ...] shows role tiles on the end card instead of "lines".
 import { cpSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -119,12 +124,17 @@ const photoJs = shots.map((sh) => `      ${shotJs(sh, sh.id, sh.from, sh.to)}`).
 const cards = scenes
   .map((sc, i) => {
     const big = display(sc.big);
+    const num = (v, d, suf) => Number(v).toLocaleString("en-IN", { minimumFractionDigits: d, maximumFractionDigits: d }) + suf;
+    const bigHtml = sc.count
+      ? esc(big).replace("{n}", `<span class="count" data-to="${sc.count[0]}" data-dec="${sc.count[1] ?? 0}" data-suf="${sc.count[2] ?? ""}">${num(0, sc.count[1] ?? 0, sc.count[2] ?? "")}</span>`)
+      : esc(big);
     const base = i === 0 ? 84 : big.length <= 10 ? 128 : big.length <= 16 ? 100 : 84;
-    const size = Math.round(base * (script.theme === "thanks" ? 1.25 : 1)); // the handwritten face runs small
+    const base2 = sc.count ? (big.replace("{n}", "0000").length <= 16 ? 112 : 92) : base;
+    const size = Math.round(base2 * (script.theme === "thanks" ? 1.25 : 1)); // the handwritten face runs small
     return `      <div id="card-${i}" class="card clip" ${clip(sc.from, sc.to, 10)}>
         ${i === 0 && script.logo ? `<img class="card-logo" src="${script.logo}" alt="" />` : ""}
         <div class="card-label">${esc(display(sc.label))}</div>
-        <div class="card-big" style="font-size:${size}px">${esc(big)}</div>
+        <div class="card-big" style="font-size:${size}px">${bigHtml}</div>
         ${sc.sub ? `<div class="card-sub">${esc(sc.sub)}</div>` : ""}
       </div>`;
   })
@@ -150,6 +160,7 @@ ${photoHtml}
         ? `<div id="brand" class="logo-badge clip" ${clip(0, endStart, 4)}><img src="${script.logo}" alt="Swecha" /></div>`
         : `<div id="brand" class="clip" ${clip(0, endStart, 4)}>${esc(script.brand)}</div>`}
       ${script.tag ? `<div id="tag" class="clip" ${clip(0, endStart, 5)}>${esc(script.tag)}</div>` : ""}
+      ${script.badge ? `<div id="badge" class="clip" ${clip(0, endStart, 5)}><b>${esc(script.badge.num)}</b><span>${esc(script.badge.text)}</span><i>${esc(script.badge.sub)}</i></div>` : ""}
       ${script.ctaBar ? `<div id="cta" class="clip" ${clip(0, endStart, 8)}><b>♥</b>${esc(script.ctaBar)}</div>` : ""}
       <div id="progress-track" class="clip" ${clip(0, endStart, 6)}></div>
       <div id="progress" class="clip" ${clip(0, endStart, 7)}></div>
@@ -161,7 +172,9 @@ ${cards}
           <div id="end-kicker">${esc(e.kicker)}</div>
           <div id="end-title">${esc(e.title)}</div>
           <div id="end-url">${esc(script.url)}</div>
-          <ul id="end-lines">${e.lines.map((l) => `<li>${esc(l)}</li>`).join("")}</ul>
+          ${e.join
+            ? `<div id="end-join">${e.join.map(([role, line], i) => `<div class="join j${i}"><b>${esc(role)}</b><span>${esc(line)}</span></div>`).join("")}</div>`
+            : `<ul id="end-lines">${e.lines.map((l) => `<li>${esc(l)}</li>`).join("")}</ul>`}
           <p id="end-small">${esc(e.small)}</p>
         </div>
       </div>
@@ -175,10 +188,17 @@ ${captions.html}
       ${script.ctaBar ? `tl.to("#cta", { scale: 1.035, duration: 0.9, repeat: ${Math.floor(endStart / 0.9) - 1}, yoyo: true, ease: "sine.inOut" }, 0);` : ""}
 ${photoJs}
 ${scenes.slice(1).map((sc, i) => `      tl.from("#card-${i + 1}", { y: 50, opacity: 0, duration: 0.4, ease: "power3.out" }, ${f(sc.from)});`).join("\n")}
+      document.querySelectorAll(".card .count").forEach((el) => {
+        const card = el.closest(".card"), start = Number(card.dataset.start), o = { v: 0 }, d = Number(el.dataset.dec), suf = el.dataset.suf;
+        tl.fromTo(o, { v: 0 }, { v: Number(el.dataset.to), duration: 1.4, ease: "power2.out", immediateRender: false,
+          onUpdate: () => { el.textContent = o.v.toLocaleString("en-IN", { minimumFractionDigits: d, maximumFractionDigits: d }) + suf; } }, start + 0.2);
+      });
+      ${script.badge ? `tl.to("#badge", { scale: 1.06, duration: 1.1, repeat: ${Math.max(1, Math.floor(endStart / 1.1) - 1)}, yoyo: true, ease: "sine.inOut" }, 1);` : ""}
 ${CAPTION_TIMELINE}
       tl.from("#end-grid .eg", { opacity: 0, scale: 0.9, duration: 0.4, stagger: 0.12, ease: "power2.out" }, endStart);
       tl.from("#end-box > *", { y: 30, opacity: 0, duration: 0.45, stagger: 0.15, ease: "power3.out" }, endStart + 0.4);
       tl.to("#end-url", { scale: 1.05, duration: 0.5, repeat: 5, yoyo: true, ease: "sine.inOut" }, endStart + 2);
+      ${e.join ? `tl.from("#end-join .join", { y: 40, opacity: 0, scale: 0.9, duration: 0.45, stagger: 0.25, ease: "back.out(1.6)" }, endStart + 1.2);` : ""}
 
       window.__timelines["main"] = tl;
       tl.seek(0);

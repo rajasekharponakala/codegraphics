@@ -1,0 +1,258 @@
+{
+  "voice": "hf_alpha",
+  "accent": "indian",
+  "speed": 1.1,
+  "theme": "milestone",
+  "seed": 2702,
+  "music": {
+    "style": "warm",
+    "gainDb": -11
+  },
+  "slug": "swecha-medical-camps-5-years",
+  "brand": "Swecha · Free Medical Camp",
+  "logo": "assets/brand/swecha-logo-dark.png",
+  "badge": {
+    "num": "5",
+    "text": "YEARS",
+    "sub": "2022 → 2027"
+  },
+  "ctaBar": "Volunteer · Doctor · Donor: join us",
+  "url": "ehrs.peoples-health.in/donate",
+  "hookLabel": "Five years of first Sundays",
+  "hook": "Five years of free care",
+  "hookSay": "In February {2027|twenty twenty-seven}, Swecha's free medical camp turns five. Join us for the next five.",
+  "hookShots": [
+    {
+      "style": "mosaic",
+      "photos": [
+        "p05.jpg",
+        "p07.jpg",
+        "p11.jpg",
+        "p06.jpg",
+        "p01.jpg",
+        "p18.jpg"
+      ]
+    }
+  ],
+  "beats": [
+    {
+      "label": "Since February 2022",
+      "big": "{n} camps",
+      "count": [
+        58,
+        0,
+        ""
+      ],
+      "sub": "58 of 60 months · every first Sunday",
+      "say": "{58|Fifty-eight} camps, on the first Sunday of the month, since February {2022|twenty twenty-two}.",
+      "shots": [
+        {
+          "style": "panL",
+          "photo": "p18.jpg",
+          "x": "50%"
+        },
+        {
+          "style": "push",
+          "photo": "p03.jpg",
+          "x": "50%"
+        }
+      ]
+    },
+    {
+      "label": "All of it free",
+      "big": "{n} consultations",
+      "count": [
+        46.4,
+        1,
+        "k"
+      ],
+      "sub": "26.8k patients · 30.8 million medicine units",
+      "say": "More than {46,000|forty-six thousand} consultations, for nearly {27,000|twenty-seven thousand} people, and {30.8 million|thirty point eight million} units of medicine. All free.",
+      "shots": [
+        {
+          "style": "wipe",
+          "photo": "p01.jpg",
+          "x": "35%"
+        },
+        {
+          "style": "pull",
+          "photo": "p02.jpg",
+          "x": "50%"
+        }
+      ]
+    },
+    {
+      "label": "Built by people",
+      "big": "{n} volunteers",
+      "count": [
+        2600,
+        0,
+        ""
+      ],
+      "sub": "and about 90 doctors · 9,100 volunteer appearances",
+      "say": "About {2,600|twenty-six hundred} volunteers and {90|ninety} doctors made it happen, one Sunday at a time.",
+      "shots": [
+        {
+          "style": "polaroids",
+          "photos": [
+            [
+              "p06.jpg",
+              "Volunteers"
+            ],
+            [
+              "p07.jpg",
+              "Doctors"
+            ],
+            [
+              "p16.jpg",
+              "Students"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "label": "A camp day",
+      "big": "From 5 am",
+      "sub": "~600 patients · ~800 consultations · 12–16 doctors",
+      "say": "Each camp day starts at five a m: around six hundred patients, and twelve to sixteen doctors.",
+      "shots": [
+        {
+          "style": "split",
+          "photos": [
+            [
+              "p04.jpg",
+              "50%"
+            ],
+            [
+              "p05.jpg",
+              "50%"
+            ]
+          ]
+        },
+        {
+          "style": "push",
+          "photo": "p12.jpg",
+          "x": "50%"
+        }
+      ]
+    },
+    {
+      "label": "Beyond the doctor's room",
+      "big": "{n} eye check-ups",
+      "count": [
+        5400,
+        0,
+        ""
+      ],
+      "sub": "810 spectacles · 34 cataract surgeries · free tests",
+      "say": "A quarterly eye camp: {5,400|fifty-four hundred} check-ups, {810|eight hundred and ten} spectacles and {34|thirty-four} cataract surgeries.",
+      "shots": [
+        {
+          "style": "panR",
+          "photo": "p13.jpg",
+          "x": "50%"
+        },
+        {
+          "style": "push",
+          "photo": "p08.jpg",
+          "x": "50%"
+        }
+      ]
+    },
+    {
+      "label": "Join as a doctor",
+      "big": "Doctors",
+      "sub": "GPs and specialists: gynaecology, paediatrics, orthopaedics, ENT, cardiology, endocrinology",
+      "say": "Doctors, join us: general physicians and specialists, from gynaecology to cardiology. Give one Sunday a month.",
+      "shots": [
+        {
+          "style": "push",
+          "photo": "p07.jpg",
+          "x": "45%"
+        },
+        {
+          "style": "split",
+          "photos": [
+            [
+              "p09.jpg",
+              "50%"
+            ],
+            [
+              "p14.jpg",
+              "50%"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Join as a volunteer",
+      "big": "Volunteers",
+      "sub": "medical, nursing, pharmacy and B.Tech students · IT professionals",
+      "say": "Students and professionals, volunteer: assist doctors, check vitals, pack medicines and run the camp.",
+      "shots": [
+        {
+          "style": "mosaic",
+          "photos": [
+            "p06.jpg",
+            "p16.jpg",
+            "p11.jpg",
+            "p04.jpg",
+            "p03.jpg",
+            "p17.jpg"
+          ]
+        },
+        {
+          "style": "pull",
+          "photo": "p11.jpg",
+          "x": "50%"
+        }
+      ]
+    },
+    {
+      "label": "Join as a donor",
+      "big": "Donors & CSR",
+      "sub": "medicines · food for every patient · tertiary care",
+      "say": "Donors and companies, fund the next five years: medicines, food for every patient, and specialist care beyond the camp.",
+      "shots": [
+        {
+          "style": "wipe",
+          "photo": "p15.jpg",
+          "x": "50%"
+        },
+        {
+          "style": "panL",
+          "photo": "p05.jpg",
+          "x": "50%"
+        }
+      ]
+    }
+  ],
+  "outro": "Be part of the next five years. Volunteer, join as a doctor, or donate.",
+  "end": {
+    "photos": [
+      "p07.jpg",
+      "p06.jpg",
+      "p18.jpg",
+      "p11.jpg"
+    ],
+    "kicker": "5 years · join us",
+    "title": "The next five years",
+    "join": [
+      [
+        "Volunteer",
+        "Students & IT professionals"
+      ],
+      [
+        "Doctor",
+        "GPs & specialists"
+      ],
+      [
+        "Donor",
+        "Medicines, food, CSR"
+      ]
+    ],
+    "small": "Every first Sunday of the month · Swecha Office, Gachibowli, Hyderabad"
+  }
+}

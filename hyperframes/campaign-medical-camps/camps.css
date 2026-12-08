@@ -109,3 +109,23 @@ html[data-cta] .card { top: 990px; }
 #end-logo { display: block; height: 96px; margin-bottom: 22px; }
 html[data-theme="thanks"] #end-box { top: 600px; padding-top: 40px; }
 #end-logo + #end-kicker { margin-top: 0; }
+
+/* ---------- five-year milestone version: the report's deep green with a gold medallion ---------- */
+html[data-theme="milestone"] { --teal: #0c5a45; --teal-soft: #dcebe4; --amber: #e0a526; --amber-soft: #fdf4dc; --cream: #f8f6ee; --ink: #0f2a22; --muted: #3f5a51; }
+html[data-theme="milestone"] .card-label, html[data-theme="milestone"] #end-kicker { color: #8a5e00; }
+html[data-theme="milestone"] #end-kicker { color: #fff; background: var(--teal); }
+html[data-theme="milestone"] .card-big .count { color: #b07a00; }
+#badge {
+  right: 54px; top: 54px; width: 230px; height: 230px; border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  color: var(--teal); background: radial-gradient(circle at 35% 30%, #fff3c4, var(--amber) 62%, #b37d0e);
+  border: 8px solid #fff; box-shadow: 0 14px 36px rgba(0, 0, 0, 0.35); transform-origin: 50% 50%;
+}
+#badge b { font: 800 120px/0.9 var(--display); }
+#badge span { font: 800 30px/1 var(--sans); letter-spacing: 0.18em; }
+#badge i { margin-top: 6px; font: 700 21px/1 var(--sans); font-style: normal; color: #4a3a07; }
+#end-join { margin-top: 34px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.join { padding: 26px 20px 24px; background: var(--teal-soft); border-top: 10px solid var(--teal); border-radius: 18px; text-align: center; }
+.join.j1 { border-top-color: var(--amber); background: var(--amber-soft); }
+.join.j2 { border-top-color: #b4532a; background: #f7e4da; }
+.join b { display: block; font: 800 46px/1.05 var(--display); color: var(--ink); }
+.join span { display: block; margin-top: 10px; font: 600 27px/1.25 var(--sans); color: var(--muted); }

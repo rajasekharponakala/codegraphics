@@ -5,7 +5,7 @@
 #   scripts/render.sh poverty                   India poverty data explainer (World Bank brief)
 #   scripts/render.sh weights                   Weight-Space Programming explainer, 59 s and full 2 min
 #   scripts/render.sh qwengpu                   qgpu (a GPU compiled into Qwen's weights) explainer
-#   scripts/render.sh camps                     Swecha medical-camps campaign: 55 s and Thanksgiving appeal 57 s (photos kept local)
+#   scripts/render.sh camps                     Swecha medical-camps: donation 55 s, Thanksgiving 57 s, 5-year milestone 73 s (photos kept local)
 #   scripts/render.sh roundup                   2026 roundup Reel (silent, 1:11)
 #   scripts/render.sh github                    GitHub projects Reel, Sep–Dec 2026 (silent, 1:21)
 #   scripts/render.sh foodpolitics              Plate & Power: content explainer of The Meat of the Matter
@@ -65,7 +65,7 @@ case "$target" in
     render_builds explainer-weight-space --script script-qwengpu.json
     ;;
   camps)
-    (cd "$HF/campaign-medical-camps" && node build.mjs --script script-thanks.json)
+    (cd "$HF/campaign-medical-camps" && node build.mjs --script script-thanks.json && node build.mjs --script script-5years.json)
     render_builds campaign-medical-camps "$@"
     ;;
   roundup)

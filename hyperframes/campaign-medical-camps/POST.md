@@ -125,3 +125,68 @@ This Thanksgiving, one share can bring a donor 🙏 Please donate or pass it on:
 https://ehrs.peoples-health.in/donate
 Companies: sponsor a camp → manager@swecha.net
 ```
+
+---
+
+# Five-year milestone version: join as a volunteer, doctor or donor
+
+Video: `renders/swecha-medical-camps-5-years.mp4` (1:13, 1080×1920, Indian English voice, warm
+music, -14 LUFS). Built from `script-5years.json` with `node build.mjs --script script-5years.json`.
+Theme: the camp turns five in February 2027 (Feb 2022 → Feb 2027). Green and gold, a "5 years"
+medallion on screen throughout, counting-up numbers, and an end card with three ways to join.
+
+Source: *Free Medical Camp — Swecha* (6-page PDF, printed 7 December 2026). These figures replace
+the proposal's earlier "54 camps" numbers. Same photos and the same consent check as above.
+
+## Every number in the video
+
+| On screen / spoken | Value | Where in the PDF |
+|---|---|---|
+| Turns five in February 2027; 58 camps; 58 of 60 months | Feb 2022 → Feb 2027 | p. 1, "Five years of first Sundays" |
+| Consultations, patients, medicine units | 46.4k ("more than 46,000"), 26.8k ("nearly 27,000"), 30.8M | p. 1 |
+| Volunteers, doctors | ~2,600 unique volunteers, ~90 unique doctors, 9,100 volunteer appearances | p. 1, "The people" |
+| A camp day | registration opens 5:00 am; ~600 patients; ~800 consultations; 12–16 doctors | p. 3 |
+| Eye camp | 5,400 check-ups, 810 spectacles, 34 cataract surgeries; free prescribed tests | p. 4 |
+| Doctors needed | GPs and specialists: gynaecology, paediatrics, orthopaedics, ENT, cardiology, endocrinology | p. 3, "Clinician mix" |
+| Volunteer roles | medico students 1:1 with doctors, nursing students on vitals, pharmacy students on packaging, B.Tech students and IT employees across the camp | p. 4, "Volunteer groups" |
+| Donor asks | medicines, nutrition (food for every patient), tertiary care; CSR | p. 6 |
+
+The donate link (ehrs.peoples-health.in/donate) and the venue (Swecha Office, Gachibowli) come
+from the earlier proposal; the PDF has no sign-up link. **Add a volunteer/doctor sign-up link or
+number** to `script-5years.json` (`url`, `end.small`) if Swecha has one, and rebuild.
+
+## Caption (under 100 characters)
+
+```
+5 years of free care, every first Sunday. Join as a volunteer, doctor or donor 💚 #Swecha
+```
+
+## Description
+
+```
+In February 2027, Swecha's Free Medical Camp turns five.
+
+Since February 2022, on the first Sunday of the month:
+• 58 camps
+• 46.4k consultations for 26.8k patients
+• 30.8 million medicine units, free
+• ~2,600 volunteers and ~90 doctors
+• Quarterly eye camp: 5,400 check-ups, 810 spectacles, 34 cataract surgeries
+
+Join us for the next five years:
+🩺 Doctors: GPs and specialists (gynaecology, paediatrics, orthopaedics, ENT, cardiology, endocrinology), one Sunday a month
+🙋 Volunteers: medical, nursing, pharmacy and engineering students, IT professionals
+💚 Donors & CSR: medicines, food for every patient, tertiary care
+Donate: https://ehrs.peoples-health.in/donate
+
+Every first Sunday · Swecha Office, Gachibowli, Hyderabad
+Voice-over is AI-generated (Kokoro). Photos: Swecha medical camps.
+
+#Swecha #FreeMedicalCamp #Hyderabad #Volunteer #Doctors #CSR #5Years #HealthForAll
+```
+
+## Pinned comment
+
+```
+Doctor, student or company? Comment "JOIN" and we'll tell you how to be part of the next camp 👇
+```
