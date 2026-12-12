@@ -8,6 +8,7 @@
 #   scripts/render.sh camps                     Swecha medical-camps: donation 55 s, Thanksgiving 57 s, 5-year milestone 73 s (photos kept local)
 #   scripts/render.sh roundup                   2026 roundup Reel (silent, 1:11)
 #   scripts/render.sh github                    GitHub projects Reel, Sep–Dec 2026 (silent, 1:21)
+#   scripts/render.sh openweights               Open-weights models without a manual, in Telugu, with Indic token-tax figures (3:46)
 #   scripts/render.sh foodpolitics              Plate & Power: content explainer of The Meat of the Matter
 #   scripts/render.sh pulmonology               Pulmonology lecture: ventilation, perfusion, diffusion (landscape)
 #   scripts/render.sh telugufindings            Telugudanam findings explainer (2:36, five modules)
@@ -73,6 +74,9 @@ case "$target" in
     ;;
   github)
     render_builds github-2026 "$@"
+    ;;
+  openweights)
+    render_builds explainer-open-weights-te "$@"
     ;;
   foodpolitics)
     render_builds explainer-food-politics "$@"

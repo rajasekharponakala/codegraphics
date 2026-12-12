@@ -3,7 +3,7 @@
 # so renders never depend on a CDN.
 set -euo pipefail
 cd "$(dirname "$0")"
-for project in release-card shorts-roots-of-capitalism shorts-papers campaign-gsr864e explainer-india-poverty explainer-weight-space explainer-masala-lab explainer-ai-workbench campaign-medical-camps explainer-volunteer-compute explainer-early-indians explainer-telugudanam explainer-telugu-findings explainer-pulmonology explainer-food-politics roundup-2026 github-2026; do
+for project in release-card shorts-roots-of-capitalism shorts-papers campaign-gsr864e explainer-india-poverty explainer-weight-space explainer-masala-lab explainer-ai-workbench campaign-medical-camps explainer-volunteer-compute explainer-early-indians explainer-telugudanam explainer-telugu-findings explainer-pulmonology explainer-food-politics roundup-2026 github-2026 explainer-open-weights-te; do
   mkdir -p "$project/vendor"
   cp node_modules/gsap/dist/gsap.min.js "$project/vendor/"
 done
@@ -58,3 +58,8 @@ cp node_modules/@fontsource/inter/files/inter-latin-{500,700}-normal.woff2 "$fon
 cp node_modules/@fontsource/jetbrains-mono/files/jetbrains-mono-latin-{400,700}-normal.woff2 "$fonts/"
 # The GitHub projects Reel shares the roundup's fonts.
 cp roundup-2026/vendor/*.woff2 github-2026/vendor/
+# Open-weights explainer (Telugu): Noto Sans Telugu, Inter, JetBrains Mono.
+fonts=explainer-open-weights-te/vendor
+cp node_modules/@fontsource/noto-sans-telugu/files/noto-sans-telugu-telugu-{600,800}-normal.woff2 "$fonts/"
+cp node_modules/@fontsource/inter/files/inter-latin-{500,700,800}-normal.woff2 "$fonts/"
+cp node_modules/@fontsource/jetbrains-mono/files/jetbrains-mono-latin-{500,700}-normal.woff2 "$fonts/"
